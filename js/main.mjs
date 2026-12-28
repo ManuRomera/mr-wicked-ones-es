@@ -4,6 +4,7 @@
  */
 
 import { soyGM, insertarControlEscena } from "./compat.mjs";
+import { cambioDeTarjetaValido } from "./core/permisos.mjs";
 import { inicializarHooksChat, dialogoCiclo, ejecutarTiradaCiclo } from "./tiradas.mjs";
 import { GeneradorWickedOnes, tirarTablaPorClave } from "./generador.mjs";
 import { cargarLiterales, inicializarMejoras } from "./mejoras.mjs";
@@ -235,11 +236,14 @@ Hooks.once("ready", async () => {
   await registrarPaqueteDireccion();
 
   // Escucha de socket en el activeGM para actualizaciones delegadas desde tarjetas de chat
-  game.socket.on(`module.${MOD}`, async payload => {
+  // El remitente lo añade Foundry (segundo argumento) y solo se aplican los cambios que hacen esas tarjetas
+  game.socket.on(`module.${MOD}`, async (payload, remitente) => {
     if (!soyGM() || !payload) return;
     if (payload.tipo === "actualizarActor" && payload.actorId && payload.cambios) {
       const actor = game.actors.get(payload.actorId);
-      await actor?.update(payload.cambios);
+      if (!actor || !game.users.has(remitente)) return;
+      if (!cambioDeTarjetaValido(actor, payload.cambios)) return console.warn(`${MOD} | petición no permitida de ${game.users.get(remitente).name}`, payload);
+      await actor.update(payload.cambios);
     }
   });
 

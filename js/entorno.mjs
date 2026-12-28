@@ -484,7 +484,7 @@ export async function pedir(accion, datos = {}) {
   if (!permitido() && accion !== "atmosfera") return ui.notifications.warn("El DJ no permite a los jugadores editar el mapa del entorno.");
   if (game.user.isGM) { const r = await ejecutar(canvas.scene, accion, datos, game.user); if (r && !r.ok && r.motivo) ui.notifications.warn(r.motivo); return r; }
   if (!game.users.activeGM) return ui.notifications.warn("No hay un DJ conectado que guarde el mapa.");
-  game.socket.emit(`module.${MOD}`, { t: "entorno", accion, datos, escena: canvas.scene.id, usuario: game.user.id });
+  game.socket.emit(`module.${MOD}`, { t: "entorno", accion, datos, escena: canvas.scene.id });
 }
 
 /* ------------------------------------------------------------------------------------------------ diálogos */
@@ -945,11 +945,12 @@ async function rehacer() {
 }
 
 export function iniciarEntorno() {
-  game.socket.on(`module.${MOD}`, async msg => {
+  game.socket.on(`module.${MOD}`, async (msg, remitente) => {
     if (msg?.t !== "entorno" || !soyDJ()) return;
+    const usuario = game.users.get(remitente); if (!usuario) return;   // quién lo pide lo dice Foundry, no el mensaje
     if (!game.settings.get(MOD, "entornoJugadores") && msg.accion !== "atmosfera") return;
     const escena = game.scenes.get(msg.escena); if (!escena) return;
-    await ejecutar(escena, msg.accion, msg.datos, game.users.get(msg.usuario));
+    await ejecutar(escena, msg.accion, msg.datos, usuario);
   });
   const redibujar = () => { clearTimeout(pendiente); pendiente = setTimeout(async () => { if (!canvas.ready) return redibujar(); await cargarTexturas(); dibujar(); }, 60); };
   Hooks.on("canvasReady", rehacer);

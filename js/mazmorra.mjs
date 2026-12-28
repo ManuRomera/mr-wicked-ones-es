@@ -811,7 +811,7 @@ export async function pedir(accion, datos) {
     return r;
   }
   if (!game.users.activeGM) return ui.notifications.warn("No hay un DJ conectado que pueda levantar la obra.");
-  game.socket.emit(`module.${MOD}`, { t: "mazmorra", accion, datos, escena: escena.id, usuario: game.user.id });
+  game.socket.emit(`module.${MOD}`, { t: "mazmorra", accion, datos, escena: escena.id });
 }
 
 /* ------------------------------------------------------------------------------------------------ herramientas sobre el lienzo */
@@ -1184,17 +1184,17 @@ export function registrarMazmorra() {
 }
 
 export function iniciarMazmorra() {
-  game.socket.on(`module.${MOD}`, async msg => {
+  game.socket.on(`module.${MOD}`, async (msg, remitente) => {
     if (msg?.t === "sonido") { if (msg.escena === canvas.scene?.id) sonar(msg.s, msg.o); return; }
     if (msg?.t === "latigo") { if (msg.escena === canvas.scene?.id) aplicarLatigo(msg.x, msg.y); return; }
-    if (msg?.t === "rechazo") { if (msg.usuario === game.user.id) { ui.notifications.warn(msg.motivo); sonar("error"); } return; }
+    if (msg?.t === "rechazo") { if (msg.usuario === game.user.id && game.users.get(remitente)?.isGM) { ui.notifications.warn(msg.motivo); sonar("error"); } return; }
     if (msg?.t !== "mazmorra" || !soyDJ()) return;
     if (!game.settings.get(MOD, "mazmorraJugadores")) return;
-    const usuario = game.users.get(msg.usuario);
-    if (SOLO_DJ.has(msg.accion) && !usuario?.isGM) return;
+    const usuario = game.users.get(remitente); if (!usuario) return;   // quién lo pide lo dice Foundry, no el mensaje
+    if (SOLO_DJ.has(msg.accion) && !usuario.isGM) return;
     const escena = game.scenes.get(msg.escena); if (!escena) return;
     const r = await ejecutar(escena, msg.accion, msg.datos, usuario);
-    if (!r.ok && r.motivo) { ui.notifications.warn(`${usuario?.name ?? "Un jugador"}: ${r.motivo}`); emitir({ t: "rechazo", usuario: msg.usuario, motivo: r.motivo }); }
+    if (!r.ok && r.motivo) { ui.notifications.warn(`${usuario.name}: ${r.motivo}`); emitir({ t: "rechazo", usuario: usuario.id, motivo: r.motivo }); }
   });
   const redibujar = () => { clearTimeout(pendiente); pendiente = setTimeout(() => dibujar(), 60); };
   relojesDireccion();

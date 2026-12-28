@@ -1,3 +1,11 @@
+## 2.15.1 (2026-12-28)
+
+Arreglo de seguridad: los permisos de la mesa ya no se pueden saltar. / Security fix: table permissions can no longer be bypassed.
+
+### Corregido / Fixed
+- **Fichas ajenas**: un jugador con conocimientos técnicos podía cambiar cualquier ficha a través del DJ, incluida su propiedad. Ahora solo se aplican los cambios de los botones del chat: Estrés, Corazones oscuros, EXP osada, Oro, Suministros y conmoción, sin pasar de su máximo. / **Other players' sheets**: a technically skilled player could change any sheet through the GM, ownership included. Only the changes made by the chat buttons are applied now: Stress, Dark Hearts, reckless XP, Gold, Supply and shock, never above their maximum.
+- **Mapa y constructor**: ya no es posible hacerse pasar por el DJ para bloquear el mapa o cerrar la mazmorra inicial. / **Map and builder**: it is no longer possible to impersonate the GM to lock the map or close the starting dungeon.
+
 ## 2.15.0 (2026-11-27)
 
 Constructor de mazmorras para toda la mesa a la vez, con su catálogo por nivel y sus tiradas, y un mapa de los monstruos mucho más vistoso. / The dungeon builder for the whole table at once, with its tier catalogue and rolls, and a much richer monsters' map.
