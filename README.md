@@ -171,7 +171,7 @@ Al activar el módulo en un mundo vacío, un asistente te deja **importar todo a
 
 | Componente | Notas |
 |---|---|
-| **Foundry VTT** | v13 (v14 sin probar). |
+| **Foundry VTT** | v13. En v14 se han probado con dos usuarios las acciones entre DJ y jugador; falta una partida completa. |
 | **Sistema [Wicked Ones](https://foundryvtt.com/packages/wicked-ones)** | Sistema base. |
 | **[Babele](https://foundryvtt.com/packages/babele)** y **[Wicked Ones (Español)](https://foundryvtt.com/packages/wicked-ones-esp)** | Traducción base. |
 | **[MR- Dirección](https://github.com/ManuRomera/mr-direccion)** *(recomendado)* | Escenas, música, motivos, figuras y relojes. |
@@ -234,4 +234,4 @@ npm run datos && npm run build
 - **Automations** verified against the *Wicked Ones* 1.4 rulebook (CC0): resistance stress, feral state, shock, practice XP, Dark Heart +1D; all optional.
 - **Guided tour** for the GM and for players, and an install wizard (import everything or just organise the compendia).
 
-Requires the `wicked-ones` system, `babele` and `wicked-ones-esp`. Manifest: `https://github.com/ManuRomera/mr-wicked-ones-es/releases/latest/download/module.json`. Foundry v14 is untested.
+Requires the `wicked-ones` system, `babele` and `wicked-ones-esp`. Manifest: `https://github.com/ManuRomera/mr-wicked-ones-es/releases/latest/download/module.json`. On Foundry v14 only GM–player actions have been tested, with two users; a full session is still pending.
